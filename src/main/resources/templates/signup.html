@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sign up</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h1>Create your Gym (SaaS)</h1>
+<form th:action="@{/signup}" th:object="${form}" method="post">
+    <label>Gym Name: <input type="text" th:field="*{gymName}" required/></label><br/>
+    <label>Email: <input type="email" th:field="*{email}" required/></label><br/>
+    <label>Password: <input type="password" th:field="*{password}" required/></label><br/>
+    <label>Plan:
+        <select th:field="*{plan}">
+            <option value="FREE">FREE</option>
+            <option value="PRO">PRO</option>
+        </select>
+    </label><br/>
+    <button type="submit">Sign up</button>
+</form>
+<p>Already have an account? <a th:href="@{/login}">Log in</a></p>
+</body>
+</html>

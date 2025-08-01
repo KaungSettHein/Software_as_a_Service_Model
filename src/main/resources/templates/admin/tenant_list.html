@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Tenants</title>
+</head>
+<body>
+<h2>All Tenants</h2>
+<table class="table table-hover">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Schema</th>
+        <th>Plan</th>
+        <th>Created</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${tenants}">
+        <td th:text="${t.name}"></td>
+        <td th:text="${t.schema_name}"></td>
+        <td th:text="${t.plan}"></td>
+        <td th:text="${t.created_at}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
